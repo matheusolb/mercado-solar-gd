@@ -44,3 +44,4 @@ dados/processados/powerbi_dim_*.parquet
 scripts/montar_paginas_powerbi.py
 scripts/medidas_powerbi.py
 scripts/documentar_powerbi.py
+scripts/publicar_sharepoint_powerbi.py

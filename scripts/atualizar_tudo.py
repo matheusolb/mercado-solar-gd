@@ -31,6 +31,10 @@ try:  # interno, fora do repositorio publico: planilha de categorias de marca do
     import atualizar_categorias_marca
 except ImportError:
     atualizar_categorias_marca = None
+try:  # interno: copia as fontes do Power BI para o SharePoint (o Service atualiza de lá)
+    import publicar_sharepoint_powerbi
+except ImportError:
+    publicar_sharepoint_powerbi = None
 
 
 def rodar_etapa(numero: str, nome: str, funcao, *args) -> None:
@@ -71,6 +75,8 @@ def main():
     rodar_etapa("4/4", "Dashboard HTML", gerar_dashboard_html.main)
     if atualizar_categorias_marca:
         rodar_etapa("+", "Planilha de categorias de marca (marcas novas)", atualizar_categorias_marca.main)
+    if publicar_sharepoint_powerbi:
+        rodar_etapa("+", "Fontes do Power BI no SharePoint", publicar_sharepoint_powerbi.main)
     if args.sqlite:
         rodar_etapa("5/5", "Banco SQLite (Streamlit)", exportar_sqlite.main)
 
